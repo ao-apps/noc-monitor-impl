@@ -1,6 +1,6 @@
 /*
  * noc-monitor-impl - Implementation of Network Operations Center Monitoring.
- * Copyright (C) 2018, 2020, 2021, 2022  AO Industries, Inc.
+ * Copyright (C) 2018, 2020, 2021, 2022, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -89,6 +89,9 @@ class HttpdServerWorker extends TableMultiResultWorker<List<Integer>, HttpdServe
     return 2000;
   }
 
+  // TODO: Monitor with direct, typically password-protected, access to an Apache status page
+  //       This would replace and deprecate the AOServClient getConcurrency call.
+  //       But perhaps only when both status module enabled and not prefork mpm.
   @Override
   protected List<Integer> getSample() throws Exception {
     // Get the latest limits
